@@ -9,16 +9,16 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "79fd63528501446749c09f08cad486a58c7d173e",
-      "url": "https://github.com/ipetkov/crane/archive/79fd63528501446749c09f08cad486a58c7d173e.tar.gz",
-      "hash": "sha256-TREenflwEjxOSq292FYwbc3kEm7TDRtXCZRNWEdjBmg="
+      "revision": "5b11710bb76ad7a97764dc630775a89d34d8c019",
+      "url": "https://github.com/ipetkov/crane/archive/5b11710bb76ad7a97764dc630775a89d34d8c019.tar.gz",
+      "hash": "sha256-YWX0RjFUUEPLpV0YAtHc9YNWkcR8Y7RDJ97E5Dmo5gE="
     },
     "nixpkgs": {
       "type": "Channel",
       "name": "nixpkgs-unstable",
       "artifact": "nixexprs.tar.zst",
-      "url": "https://releases.nixos.org/nixpkgs/nixpkgs-26.11pre1114617.f6bf1059f025/nixexprs.tar.zst",
-      "hash": "sha256-FdIy8FR+/hjGqfL/JkSS5NdFsmSrtuc8Jy2vZHzRIvA="
+      "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1133810.478c8314389e/nixexprs.tar.zst",
+      "hash": "sha256-Nk+eBvdls+yiU9jMbA5oNgWcqnMhd3heBx+e1hha4UI="
     },
     "vulppkgs": {
       "type": "Git",
@@ -30,9 +30,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "bac36b723489b5e6bb24a67fb49374f074f53b82",
-      "url": "https://codeberg.org/xfnw/vulppkgs/archive/bac36b723489b5e6bb24a67fb49374f074f53b82.tar.gz",
-      "hash": "sha256-velLt18VvxIIXorKxrOPdDuz/oanXDr6RHge01vaXX4="
+      "revision": "338d60aeada68e6b0387a6bdd62fadfcad4f3909",
+      "url": "https://codeberg.org/xfnw/vulppkgs/archive/338d60aeada68e6b0387a6bdd62fadfcad4f3909.tar.gz",
+      "hash": "sha256-Siv3TLzqpAyT6BrcXWzK81ioZ/e2t0d6Vr58D82tw/A="
     }
   },
   "version": 8
