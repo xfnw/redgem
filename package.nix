@@ -1,5 +1,7 @@
 { crane
 , lib
+, pkgconf
+, aws-lc
 , runCommand
 , zip
 , stdenv
@@ -17,9 +19,13 @@ let
       ];
     };
 
+    nativeBuildInputs = [ pkgconf ];
+    buildInputs = [ aws-lc ];
+
     env = {
       CARGO_PROFILE = profile;
       REDGEM_VERSION_INFO = "nix (${placeholder "out"})";
+      AWS_LC_SYS_USE_SYSTEM = true;
     };
 
     passthru.withZip = file: runCommand "redgem.zip" {
