@@ -2,6 +2,10 @@
 
 ## unreleased
 
+### changed
+- switched rustls crypto providers to aws-lc-rs, as the ring crypto
+  provider has been deprecated
+
 ## 1.1.2 - 2026-09-01
 
 ### fixed
