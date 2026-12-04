@@ -24,13 +24,11 @@ zip -A redgem.zip
 to run it you'll need a tls certificate, a reasonable self-signed one
 can be created with with openssl
 ```
-openssl req -x509 -newkey rsa:4096 -days 3650 -noenc \
- -keyout gemini.pem -out gemini.pem -subj "/CN=example.com" \
- -addext "subjectAltName = DNS:example.com" \
+openssl req -x509 -newkey ec -pkeyopt group:secp384r1 \
+ -noenc -days 3650 -keyout gemini.pem -out gemini.pem \
+ -subj /CN=example.com -addext subjectAltName=DNS:example.com \
  -addext basicConstraints=critical,CA:FALSE
 ```
-if you do not care about users of older tls libraries, `ed25519`
-instead of `rsa:4096` gives a much nicer smaller certificate
 
 then run the zip file while passing it the certificate
 ```
