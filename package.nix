@@ -6,6 +6,13 @@
 , zip
 , stdenv
 , profile ? "smol"
+, withBzip2 ? false
+, withDeflate ? true
+, withXz ? false
+, withZstd ? false
+, withTls12 ? true
+, withDaemon ? true
+, withRecvfd ? false
 }:
 
 let
@@ -18,6 +25,20 @@ let
         ./src
       ];
     };
+
+    cargoExtraArgs = lib.concatStringsSep " " (
+      [
+        "--locked"
+        "--no-default-features"
+      ]
+      ++ (lib.optional withBzip2 "--features bzip2")
+      ++ (lib.optional withDeflate "--features deflate")
+      ++ (lib.optional withXz "--features xz")
+      ++ (lib.optional withZstd "--features zstd")
+      ++ (lib.optional withTls12 "--features tls12")
+      ++ (lib.optional withDaemon "--features daemon")
+      ++ (lib.optional withRecvfd "--features recvfd")
+    );
 
     nativeBuildInputs = [ pkgconf ];
     buildInputs = [ aws-lc ];
