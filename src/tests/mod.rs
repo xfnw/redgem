@@ -15,6 +15,7 @@ use tokio_rustls::{
     TlsAcceptor, TlsConnector,
     rustls::{
         ClientConfig, RootCertStore, ServerConfig,
+        crypto::aws_lc_rs::default_provider,
         pki_types::{CertificateDer, PrivateKeyDer, ServerName, pem::PemObject},
     },
     server::TlsStream,
@@ -37,7 +38,10 @@ where
         .collect::<Result<Vec<_>, _>>()
         .unwrap();
     let key = PrivateKeyDer::from_pem_file(KEY_PATH).unwrap();
-    let config = ServerConfig::builder()
+    let provider = Arc::new(default_provider());
+    let config = ServerConfig::builder_with_provider(provider)
+        .with_safe_default_protocol_versions()
+        .unwrap()
         .with_no_client_auth()
         .with_single_cert(cert, key)
         .unwrap();
@@ -66,7 +70,10 @@ async fn request(addr: SocketAddr, req: &[u8]) -> Result<Vec<u8>, std::io::Error
     trust
         .add(CertificateDer::from_pem_file(CERT_PATH).unwrap())
         .unwrap();
-    let config = ClientConfig::builder()
+    let provider = Arc::new(default_provider());
+    let config = ClientConfig::builder_with_provider(provider)
+        .with_safe_default_protocol_versions()
+        .unwrap()
         .with_root_certificates(trust)
         .with_no_client_auth();
     let connector = TlsConnector::from(Arc::new(config));

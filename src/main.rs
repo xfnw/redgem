@@ -277,7 +277,10 @@ fn main() -> ExitCode {
         "could not open private key",
         4
     );
-    let config = rustls::ServerConfig::builder()
+    let provider = Arc::new(rustls::crypto::aws_lc_rs::default_provider());
+    let config = rustls::ServerConfig::builder_with_provider(provider)
+        .with_safe_default_protocol_versions()
+        .expect("default protocol versions should be supported")
         .with_no_client_auth()
         .with_single_cert(cert, key)
         .expect("creating rustls server config");
