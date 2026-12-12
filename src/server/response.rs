@@ -183,3 +183,29 @@ where
         }
     }
 }
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod tests {
+    use super::OptionalChain;
+    use tokio::io::AsyncReadExt;
+
+    #[tokio::test]
+    async fn chain_multiple_reads() {
+        let mut first = b"meowmow".as_slice();
+        let mut second = b"awoooo".as_slice();
+
+        let mut reader = OptionalChain::chain(&mut first, &mut second);
+        let mut out = [0u8; 4];
+
+        assert_eq!(reader.read(&mut out).await.unwrap(), 4);
+        assert_eq!(&out, b"meow");
+        assert_eq!(reader.read(&mut out).await.unwrap(), 3);
+        assert_eq!(&out[..3], b"mow");
+        assert_eq!(reader.read(&mut out).await.unwrap(), 4);
+        assert_eq!(&out, b"awoo");
+        assert_eq!(reader.read(&mut out).await.unwrap(), 2);
+        assert_eq!(&out[..2], b"oo");
+        assert_eq!(reader.read(&mut out).await.unwrap(), 0);
+    }
+}
